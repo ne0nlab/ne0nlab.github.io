@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON LAB — студия приложений</title>
+<meta name="description" content="ИП NEON LAB — студия разработки мобильных и десктопных приложений. Казахстан.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--paper:#F2F0EB;--acc:#FF4B1F;--mute:#77746D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:18px;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;mix-blend-mode:difference;color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+nav b{font-family:Unbounded;font-weight:800;font-size:16px;letter-spacing:.5px}
+nav a{text-decoration:none;font-size:15px;margin-left:24px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6vh;position:relative}
+.big{font-family:Unbounded;font-weight:800;font-size:clamp(72px,19vw,300px);line-height:.82;letter-spacing:-.04em;text-transform:uppercase}
+.big span{display:block;overflow:hidden}
+.big i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.big span:nth-child(2) i{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.dot{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--acc);margin-left:.04em;vertical-align:baseline;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.lead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:40px;flex-wrap:wrap;opacity:0;animation:fade .9s .6s forwards}
+.lead p{max-width:440px;font-size:21px;line-height:1.35}
+.lead small{color:var(--mute);font-size:14px}
+@keyframes fade{to{opacity:1}}
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:22px 0;font-family:Unbounded;font-weight:500;font-size:28px}
+.marquee div{display:inline-block;animation:run 26s linear infinite}
+.marquee em{font-style:normal;color:var(--acc);margin:0 28px}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:140px 0}
+.label{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin-bottom:28px}
+h2{font-family:Unbounded;font-weight:800;font-size:clamp(40px,7vw,96px);line-height:.95;letter-spacing:-.03em}
+.product{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-top:64px}
+.screen{aspect-ratio:1;border-radius:40px;background:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.screen::before{content:"";position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,#3B4BFF 0%,transparent 65%);opacity:.55;animation:breath 5s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.2);opacity:.85}}
+.screen svg{position:relative;width:38%;height:38%}
+.product h3{font-family:Unbounded;font-weight:800;font-size:56px;letter-spacing:-.03em}
+.product p{font-size:21px;margin-top:16px;max-width:460px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.tags span{border:1.5px solid var(--ink);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:500}
+.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.card{border-top:2px solid var(--ink);padding-top:20px}
+.card b{font-family:Unbounded;font-weight:500;font-size:22px;display:block}
+.card p{color:var(--mute);margin-top:8px;font-size:16px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .label{color:#8C8981}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}
+.mail{font-family:Unbounded;font-weight:500;font-size:clamp(26px,4vw,48px);text-decoration:none;border-bottom:3px solid var(--acc);padding-bottom:4px;transition:color .3s}
+.mail:hover{color:var(--acc)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;font-size:17px}
+dt{color:#8C8981}
+footer{padding:32px 0;font-size:14px;color:#8C8981;border-top:1px solid #26262A}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#C9C6BE}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.product,.contacts{grid-template-columns:1fr}.soon{grid-template-columns:1fr}section{padding:96px 0}nav a{margin-left:16px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>NEON LAB</b><div><a href="#work">Продукты</a><a href="#contact">Контакты</a></div></div></nav>
+
+<header class="hero wrap">
+  <h1 class="big"><span><i>Neon</i></span><span><i>Lab<em class="dot"></em></i></span></h1>
+  <div class="lead">
+    <p>Студия приложений. Делаем софт для телефона и компьютера, которым приятно пользоваться.</p>
+    <small>Казахстан · с 2026</small>
+  </div>
+</header>
+
+<div class="marquee"><div>Omnio<em>✦</em>Мобильные приложения<em>✦</em>Десктоп<em>✦</em>ИИ-ассистенты<em>✦</em>Omnio<em>✦</em>Мобильные приложения<em>✦</em>Десктоп<em>✦</em>ИИ-ассистенты<em>✦</em></div></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="label rv">Продукты</div>
+    <h2 class="rv">Что мы<br>делаем</h2>
+
+    <div class="product">
+      <div class="screen rv">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="48" r="34" fill="none" stroke="#FF4D6D" stroke-width="10" stroke-linecap="round" stroke-dasharray="38 176" transform="rotate(150 50 48)"/><circle cx="50" cy="48" r="34" fill="none" stroke="#2F8BFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="38 176" transform="rotate(240 50 48)"/><circle cx="50" cy="48" r="34" fill="none" stroke="#1FD47A" stroke-width="10" stroke-linecap="round" stroke-dasharray="38 176" transform="rotate(330 50 48)"/><circle cx="50" cy="48" r="34" fill="none" stroke="#FFB020" stroke-width="10" stroke-linecap="round" stroke-dasharray="38 176" transform="rotate(60 50 48)"/><path d="M70 72 L86 88 L66 80 Z" fill="#1FD47A"/></svg>
+      </div>
+      <div class="rv">
+        <h3>Omnio</h3>
+        <p>Ассистент, который отвечает клиентам в мессенджерах, пока вы заняты. Текстом или голосом — как удобнее собеседнику.</p>
+        <div class="tags"><span>Android</span><span>Автоответы</span><span>Голосовые ответы</span></div>
+      </div>
+    </div>
+
+    <div class="soon">
+      <div class="card rv"><b>NL Studio</b><p>Конструктор сайтов для Windows. В разработке.</p></div>
+      <div class="card rv"><b>Монтаж</b><p>Автоматический видеомонтаж в один клик. В разработке.</p></div>
+      <div class="card rv"><b>На заказ</b><p>Мобильные и десктопные приложения под задачу бизнеса.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="dark">
+  <div class="wrap">
+    <div class="label rv">Контакты</div>
+    <h2 class="rv">Напишите<br>нам</h2>
+    <div class="contacts">
+      <div class="rv">
+        <a class="mail" href="mailto:dautovnazar0@gmail.com">dautovnazar0@gmail.com</a>
+        <p style="margin-top:24px;color:#C9C6BE">Отвечаем в течение дня.</p>
+      </div>
+      <dl class="rv">
+        <dt>Название</dt><dd>ИП NEON LAB</dd>
+        <dt>ИИН</dt><dd>970804350751</dd>
+        <dt>Адрес</dt><dd>Республика Казахстан, Актюбинская область, Алгинский район, Ушкудыкский сельский округ, село Жеруйык, ул. Бирлик, д. 7</dd>
+        <dt>Телефон</dt><dd><a href="tel:+77477020119">+7 747 702 01 19</a></dd>
+        <dt>Почта</dt><dd><a href="mailto:dautovnazar0@gmail.com">dautovnazar0@gmail.com</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="dark"><div class="wrap"><span>© 2026 ИП NEON LAB</span><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+</script>
+</body>
+</html>
