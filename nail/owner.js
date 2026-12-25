@@ -223,6 +223,10 @@ let drag = null, moved = 0; root.addEventListener("pointerdown", (ev) => { moved
 root.addEventListener("pointermove", (ev) => { if (!drag) return; const F = O.f; grab(); if (Math.abs(ev.clientX - drag.x) > 4) moved = 1; const tr = [...layer.querySelectorAll(".tr")], t = tr.find((e) => { const r = e.getBoundingClientRect(); return ev.clientY >= r.top - 5 && ev.clientY < r.bottom + 5; }); const m = t ? R.shop.masters[+t.dataset.m] : F.m, r = (t || tr[0]).getBoundingClientRect(), v = Math.round((((ev.clientX - r.left) / K - drag.dx) / G.hw + G.open) * 2) * 30; if ((m !== F.m || v !== F.t) && fits(m, F.day, v, lenF(), F.id)) { F.m = m; F.t = v; draw(); } });
 const drop = () => { if (drag) { drag = null; setTimeout(() => { moved = 0; }, 0); } }; root.addEventListener("pointerup", drop); root.addEventListener("pointercancel", drop);
 
+// ---------- установка на телефон ----------
+for (const [r, h] of [["manifest", "owner.json"], ["icon", "omnio-192.png"], ["apple-touch-icon", "omnio-180.png"]]) { const l = document.createElement("link"); l.rel = r; l.href = BASE + h; document.head.append(l); }
+for (const [n, c] of [["apple-mobile-web-app-capable", "yes"], ["apple-mobile-web-app-title", "Omnio"], ["apple-mobile-web-app-status-bar-style", "default"]]) { const m = document.createElement("meta"); m.name = n; m.content = c; document.head.append(m); }
+
 // ---------- запуск ----------
 document.body.innerHTML = ""; document.body.append(root, mod, tst, file); const css = document.createElement("style"); css.textContent = CSS0; document.head.append(css);
 addEventListener("resize", fit); fit(); load().then((r) => { if (r.error) { O.in = false; O.err = r.code === 401 ? "" : r.error; } else if (wide) deskSel(); draw("fade"); });
